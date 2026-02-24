@@ -1,0 +1,19 @@
+SudoLift.code-workspace
+
+# Credentials
+.env
+
+# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+
+# Log
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
