@@ -22,16 +22,26 @@ app.get('/', (req, res) => {
   res.send('SudoLift API is running!');
 });
 
-app.get('/exercises', async (req, res) => {
+app.get('/exercise', async (req, res) => {
   try {
-    const result = await pool.query('SELECT * FROM exercises');
+    const result = await pool.query('SELECT * FROM exercise');
     res.json(result.rows);
   } catch (err) {
     console.error(err);
-    res.status(500).send('Errore nel database');
+    res.status(500).send('Database query failed');
+  }
+});
+
+app.get('/muscle', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM muscle');
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Database query failed');
   }
 });
 
 app.listen(port, () => {
-  console.log(`Server in ascolto sulla porta ${port}`);
+  console.log(`Server is running on port ${port}`);
 });

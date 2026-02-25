@@ -1,4 +1,5 @@
 services:
+  # DATABASE (PostgreSQL)
   db:
     image: postgres:15-alpine
     container_name: sudolift_db
@@ -7,7 +8,8 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - POSTGRES_DB=${POSTGRES_DB}
     volumes:
-      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      # - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./database:/docker-entrypoint-initdb.d/
       - pgdata:/var/lib/postgresql/data
     ports:
       - "5432:5432"
@@ -17,7 +19,8 @@ services:
       timeout: 5s
       retries: 5
 
-  # 2. BACKEND (Node.js + Express)
+
+  # BACKEND (Node.js + Express)
   backend:
     build: ./backend
     container_name: sudolift_api
@@ -33,7 +36,8 @@ services:
       - DB_URL=${DB_URL}
       - CORS_ORIGIN=${CORS_ORIGIN}
 
-  # 3. FRONTEND (React)
+
+  # FRONTEND (React + Tailwind)
   frontend:
     build: ./frontend
     container_name: sudolift_ui
@@ -46,6 +50,7 @@ services:
       - backend
     environment:
       - VITE_API_URL=${VITE_API_URL}
+    
 
 volumes:
   pgdata:
